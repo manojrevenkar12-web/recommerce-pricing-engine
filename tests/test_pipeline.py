@@ -26,7 +26,7 @@ def test_only_simulator_and_evaluation_read_the_truth():
         if rel.parts[0] in allowed or rel.name == "config.py":
             continue
         text = p.read_text()
-        if re.search(r"\bTRUTH\b|data/truth|load\(\"world\"\)|world\.yaml|rpe\.sim|from rpe\.evaluation", text):
+        if re.search(r"\bTRUTH\b|data/truth|load\(\"world\"\)|world\.yaml|devices_world|rpe\.sim|from rpe\.evaluation", text):
             offenders.append(str(rel))
     assert offenders == [], offenders
 

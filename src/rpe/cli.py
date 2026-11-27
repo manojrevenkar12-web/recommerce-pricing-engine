@@ -136,6 +136,55 @@ def cmd_run(a: argparse.Namespace) -> int:
     return gate_rc
 
 
+def cmd_devices(a: argparse.Namespace) -> int:
+    """Electronics: `dev` (rerunnable), `heldout` (run once, locked), `gate`, `check`, `report`,
+    `plan`, `brief`."""
+    from rpe.evaluation import devices as D
+
+    workers = a.workers or int(__import__("os").environ.get("RPE_WORKERS", "1"))
+    if a.action in ("dev", "heldout"):
+        from rpe.config import load
+
+        seeds = load("devices_world")["seeds"][a.action]
+        if a.action == "heldout" and (D.OUT / "heldout.json").exists() and not (a.force and a.reason):
+            print("held-out seeds were already run; rerun only with --force --reason '<why>' (the reason is recorded)")
+            return 2
+        t = _step(f"devices: {a.action} seeds {seeds}")
+        res = D.evaluate(seeds, workers)
+        if a.action == "heldout" and a.reason:
+            res["rerun_reason"] = a.reason
+        D.write(a.action, res)
+        print(json.dumps(res["summary"]["policies"]["engine"], default=float), f"({time.time() - t:.0f}s)")
+        return 0
+    if a.action in ("gate", "check"):
+        res = json.loads((D.OUT / "dev.json").read_text())
+        ok, lines = D.gate(res["summary"])
+        _step("devices release gate (dev seeds)")
+        for ln in lines:
+            mark = "PASS" if ln["passed"] else ("FAIL" if ln["blocking"] else "    ")
+            print(f"  {mark}  {ln['check']:42} {ln['value']!s:>10}  {ln['why']}")
+        if a.action == "check":
+            hok, msg = D.check_heldout()
+            print(f"\n  {'PASS' if hok else 'FAIL'}  held-out: {msg}")
+            ok &= hok
+        print("\nDEVICES GATE", "PASSED" if ok else "FAILED")
+        return 0 if ok else 1
+    from rpe.evaluation import devices_report as R
+
+    if a.action == "report":
+        for path in R.write_all():
+            print(" ", path)
+        return 0
+    if a.action == "plan":
+        print(R.write_plan())
+        return 0
+    if a.action == "brief":
+        text, source = R.write_brief()
+        print(text, f"\n\n[{source}]")
+        return 0
+    return 2
+
+
 def cmd_serve(a: argparse.Namespace) -> int:
     import uvicorn
 
@@ -167,6 +216,7 @@ def main(argv: list[str] | None = None) -> int:
         ("run", cmd_run, "all of the above, ending with the gate"),
         ("serve", cmd_serve, "start the API"),
         ("quote", cmd_quote, "buy quote for barcodes"),
+        ("devices", cmd_devices, "electronics: forecasting, price response, A/B design, engine, plan, brief"),
     ]:
         sp = sub.add_parser(name, help=h)
         sp.set_defaults(func=f)
@@ -178,6 +228,11 @@ def main(argv: list[str] | None = None) -> int:
         if name == "serve":
             sp.add_argument("--host", default="0.0.0.0")
             sp.add_argument("--port", type=int, default=8000)
+        if name == "devices":
+            sp.add_argument("action", choices=["dev", "heldout", "gate", "check", "report", "plan", "brief"])
+            sp.add_argument("--workers", type=int, default=None)
+            sp.add_argument("--force", action="store_true")
+            sp.add_argument("--reason", default=None)
         if name == "quote":
             sp.add_argument("eans", nargs="+")
             sp.add_argument("--returning", action="store_true")

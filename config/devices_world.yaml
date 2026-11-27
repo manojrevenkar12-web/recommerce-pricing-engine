@@ -1,0 +1,86 @@
+# The simulated electronics market and its hidden truth. Read ONLY by src/rpe/sim and
+# src/rpe/evaluation (tests/test_pipeline.py and tests/test_devices.py check it).
+# Fixed before the device models and the engine were written; changing it re-baselines every result.
+
+start: 2023-01-02            # a Monday; one row per week
+weeks_history: 182           # 2023-01-02 .. 2026-06-29: what the company has exported
+weeks_forward: 26            # 2026-07-06 .. 2026-12-28: the policy backtest, with September launches,
+                             # Black Friday and Christmas inside it
+wind_down_weeks: 12          # afterwards every policy stops buying and sells what it holds at the same
+                             # rule prices (same buyers); what is still left goes at the bulk share
+bulk_share: 0.6              # of the true market price, for stock left after the wind-down
+
+grades:                      # rebuy-style condition grades
+  names:   [like_new, very_good, good, fair]
+  labels:  ["Wie neu", "Sehr gut", "Gut", "Stark genutzt"]
+  value:   [1.07, 1.00, 0.90, 0.78]     # market price relative to very good
+  demand:  [0.20, 0.35, 0.30, 0.15]     # buyers' base preference
+  arrival: [0.15, 0.35, 0.33, 0.17]     # condition of devices sellers send in
+grade_substitution: 9.0      # how readily buyers switch between grades of the same device
+
+categories:
+  #            elasticity: of a device's demand to our price vs the market (all grades together)
+  #            decay: market value lost per year of age; jump: drop when the successor launches
+  smartphones: {elasticity: 5.0, decay: 0.26, jump: 0.12, demand: 9.0, supply: 1.00, refurb: 18, quote_share: 0.62}
+  tablets:     {elasticity: 4.5, decay: 0.20, jump: 0.08, demand: 5.0, supply: 0.95, refurb: 20, quote_share: 0.60}
+  laptops:     {elasticity: 4.0, decay: 0.24, jump: 0.07, demand: 3.5, supply: 0.90, refurb: 30, quote_share: 0.58}
+  consoles:    {elasticity: 3.5, decay: 0.12, jump: 0.05, demand: 6.0, supply: 1.05, refurb: 15, quote_share: 0.64}
+  smartwatches: {elasticity: 4.5, decay: 0.34, jump: 0.12, demand: 4.0, supply: 0.95, refurb: 12, quote_share: 0.58}
+
+# Product lines: a new generation every `cycle` weeks, launched in week-of-year `launch_woy`.
+# Generations launched up to `back` cycles before the start are already on the market.
+lines:
+  - {name: Aurel Phone,        category: smartphones,  new_price: 1049, cycle: 52,  launch_woy: 37, back: 5}
+  - {name: Aurel Phone Mini,   category: smartphones,  new_price: 799,  cycle: 52,  launch_woy: 37, back: 4}
+  - {name: Nordis Galaxy S,    category: smartphones,  new_price: 949,  cycle: 52,  launch_woy: 6,  back: 5}
+  - {name: Nordis Galaxy A,    category: smartphones,  new_price: 429,  cycle: 52,  launch_woy: 12, back: 4}
+  - {name: Pixa Phone,         category: smartphones,  new_price: 699,  cycle: 52,  launch_woy: 41, back: 4}
+  - {name: Feng Note,          category: smartphones,  new_price: 549,  cycle: 52,  launch_woy: 9,  back: 4}
+  - {name: Aurel Tab,          category: tablets,      new_price: 649,  cycle: 78,  launch_woy: 43, back: 4}
+  - {name: Aurel Tab Air,      category: tablets,      new_price: 799,  cycle: 104, launch_woy: 11, back: 3}
+  - {name: Nordis Tab S,       category: tablets,      new_price: 749,  cycle: 78,  launch_woy: 32, back: 3}
+  - {name: Aurel Book Air,     category: laptops,      new_price: 1199, cycle: 78,  launch_woy: 24, back: 4}
+  - {name: Lumen Ultrabook,    category: laptops,      new_price: 999,  cycle: 52,  launch_woy: 19, back: 4}
+  - {name: Kestrel Chromebook, category: laptops,      new_price: 449,  cycle: 104, launch_woy: 35, back: 3}
+  - {name: Zephyr Console,     category: consoles,     new_price: 499,  cycle: 312, launch_woy: 46, back: 2}
+  - {name: Zephyr Console Slim, category: consoles,    new_price: 399,  cycle: 156, launch_woy: 38, back: 2}
+  - {name: Tanuki Switch,      category: consoles,     new_price: 349,  cycle: 260, launch_woy: 23, back: 2}
+  - {name: Aurel Watch,        category: smartwatches, new_price: 449,  cycle: 52,  launch_woy: 37, back: 4}
+  - {name: Nordis Watch,       category: smartwatches, new_price: 329,  cycle: 52,  launch_woy: 31, back: 4}
+
+market:
+  used_share_at_launch: 0.80     # a used, very good device trades at 80% of the new price at launch
+  anticipation: 0.02             # drop in the four weeks before a successor launch (rumours)
+  jump_weeks: 3                  # the launch drop happens over three weeks
+  second_gen_jump: 0.5           # the generation two back takes half the drop
+  walk_sigma: 0.008              # weekly random walk of a device's market price
+  category_walk_sigma: 0.006
+  black_friday: {weeks: [47, 48], price: -0.03, demand: 0.20}
+  christmas: {weeks: [49, 50, 51], price: 0.01, demand: 0.35}
+  summer: {weeks: [27, 28, 29, 30, 31, 32, 33], demand: -0.10}
+  january_supply: {weeks: [1, 2, 3, 4], supply: 0.25}
+  competitor_spread: 0.03        # competitor lowest price sits 0-3% under the market price
+  dumping_share: 0.03            # weeks in which one competitor dumps at 85%
+  quote_coverage: 0.6            # devices with a scraped competitor buy-back quote
+
+demand:
+  shock_rho: 0.8                 # unobserved demand shock per device, AR(1)
+  shock_sigma: 0.18
+  ramp_weeks: 30                 # used demand builds up over the first months after launch
+  fade_after_weeks: 160
+  fade_weeks: 120
+  successor_boost: 0.15          # the previous generation sells more once the new one is out
+  device_sigma: 0.35             # device-level demand spread (lognormal)
+
+supply:
+  base_ratio: 2.0                # sellers per week relative to demand at launch maturity
+  surge: 2.4                     # trade-in surge for the previous generation after a launch
+  surge_weeks: 6
+  second_gen_surge: 1.5
+  accept_intercept: 0.4          # P(seller accepts) = sigmoid(a + b log(offer / market buy-back quote))
+  accept_slope: 6.0
+  start_delay_weeks: 6           # trade-ins of a new device start after this
+
+seeds:
+  dev: [11, 12, 13]
+  heldout: [21, 22, 23, 24, 25]

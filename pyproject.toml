@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "recommerce-pricing-engine"
 version = "0.1.0"
-description = "Pricing and AI for second-hand books and media: buy offers, buy/no-buy, dynamic sell prices, sellability and market-price models, warehouse-aware buying, experiments with long-term effects, and steering for business management."
+description = "Pricing and AI for recommerce (used electronics and media): demand and resale-price forecasting with rolling-origin backtests, price response from randomised tests, A/B designs that survive interference, launch-aware buy offers, a quarter plan, steering and release gates."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -50,7 +50,7 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 ignore = ["E501", "RUF001", "RUF002", "RUF003", "B008", "SIM108"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 files = ["src/rpe"]
 ignore_missing_imports = true
 check_untyped_defs = false

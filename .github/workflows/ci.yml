@@ -25,6 +25,22 @@ jobs:
       - run: scripts/ci-run.sh mypy
       - run: scripts/ci-run.sh pytest -q -p no:warnings -m "not pipeline"
 
+  devices:
+    name: electronics - dev worlds, gate, held-out lock
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: dev worlds (forecasting backtests, price response, A/B design, policies)
+        run: scripts/ci-run.sh rpe devices dev
+      - name: gate on the dev worlds and the held-out lock
+        run: scripts/ci-run.sh rpe devices check
+
   pipeline:
     name: history, models, tests, evaluation, release gate
     runs-on: ubuntu-latest

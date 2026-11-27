@@ -1,0 +1,44 @@
+# Business settings for the electronics side: today's rules, the engine's guardrails and costs.
+# Owned by Pricing; read by src/rpe/devices (never the simulated truth).
+
+costs:
+  payment_fee: 0.03           # share of the sell price
+  handling_per_sale: 6.0      # pick, pack, ship (EUR)
+  refurb:                     # grading, data wipe, cleaning, small repairs per bought device (EUR)
+    smartphones: 18
+    tablets: 20
+    laptops: 30
+    consoles: 15
+    smartwatches: 12
+  capital_per_week: 0.002     # cost of money tied in stock, share of its value per week
+
+rules:                        # today's rule-based pricing
+  sell_under_competitor: 0.01   # one percent under the lowest competitor offer
+  high_cover_weeks: 8           # more cover than this: -6%
+  low_cover_weeks: 2            # less than this: +6%
+  cover_step: 0.06
+  offer_share:                  # buy offer = share of our current very-good sell price
+    smartphones: 0.62
+    tablets: 0.60
+    laptops: 0.58
+    consoles: 0.62
+    smartwatches: 0.56
+
+guardrails:
+  sell_vs_competitor: [0.88, 1.12]   # never further from the lowest competitor offer than this
+  max_weekly_change: 0.10            # no device price moves more than 10% in a week
+  offer_vs_quote: [0.70, 1.15]       # buy offers stay near the market buy-back quote
+  max_cover_weeks: 12                # stop buying a device beyond this cover
+  min_margin_p10: 0.0                # buy only if the pessimistic (P10) resale still covers offer + refurb
+
+engine:
+  refurb_lag_weeks: 1          # a bought device is sellable one week after it arrives
+  offer_grid: [0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15]   # x market buy-back quote
+  price_grid: [0.88, 0.91, 0.94, 0.97, 1.00, 1.03, 1.06, 1.09, 1.12]         # x lowest competitor
+
+tests:                        # the randomised test programme (ADR 0003): price response is
+  price_share: 0.25           # estimated only from these rows
+  price_cell_weeks: 4
+  price_multipliers: [0.90, 0.95, 1.00, 1.05, 1.10]
+  offer_share: 0.15
+  offer_multipliers: [0.90, 0.95, 1.00, 1.05, 1.10]

@@ -1,0 +1,1691 @@
+{
+ "summary": {
+  "seeds": [
+   11,
+   12,
+   13
+  ],
+  "forecast_demand": {
+   "normal": {
+    "naive": {
+     "wape": 0.8202,
+     "bias": 0.0266,
+     "coverage_80": 0.8541
+    },
+    "snaive": {
+     "wape": 1.1104,
+     "bias": 0.1685,
+     "coverage_80": 0.7035
+    },
+    "ets": {
+     "wape": 0.7802,
+     "bias": 0.045,
+     "coverage_80": 0.8908
+    },
+    "tsb": {
+     "wape": 0.7738,
+     "bias": 0.0259,
+     "coverage_80": 0.8934
+    },
+    "lgbm": {
+     "wape": 0.6984,
+     "bias": 0.0101,
+     "coverage_80": 0.8674
+    },
+    "rows": 83301
+   },
+   "launch": {
+    "naive": {
+     "wape": 0.7407,
+     "bias": -0.1457,
+     "coverage_80": 0.8036
+    },
+    "snaive": {
+     "wape": 0.7628,
+     "bias": -0.1318,
+     "coverage_80": 0.7758
+    },
+    "ets": {
+     "wape": 0.7067,
+     "bias": -0.1614,
+     "coverage_80": 0.8399
+    },
+    "tsb": {
+     "wape": 0.6941,
+     "bias": -0.2192,
+     "coverage_80": 0.8321
+    },
+    "lgbm": {
+     "wape": 0.6649,
+     "bias": 0.0351,
+     "coverage_80": 0.8633
+    },
+    "rows": 2430
+   }
+  },
+  "forecast_demand_improvement_vs_snaive": {
+   "normal": {
+    "mean": 0.371,
+    "pooled_lo": 0.355,
+    "min_lo": 0.3338
+   },
+   "launch": {
+    "mean": 0.1287,
+    "pooled_lo": 0.0797,
+    "min_lo": -0.006
+   }
+  },
+  "forecast_demand_improvement_vs_ets": {
+   "normal": {
+    "mean": 0.1048,
+    "pooled_lo": 0.0965,
+    "min_lo": 0.0822
+   },
+   "launch": {
+    "mean": 0.0588,
+    "pooled_lo": 0.0156,
+    "min_lo": -0.0865
+   }
+  },
+  "forecast_price": {
+   "launch_inside": {
+    "flat": 0.1187,
+    "decay": 0.0871,
+    "lgbm": 0.029,
+    "coverage_80": 0.6961
+   },
+   "no_launch": {
+    "flat": 0.027,
+    "decay": 0.0192,
+    "lgbm": 0.019,
+    "coverage_80": 0.7737
+   }
+  },
+  "price_response_error": {
+   "randomised_pooled": 0.1265,
+   "randomised_raw": 0.1471,
+   "naive": 0.2869,
+   "dml": 0.809
+  },
+  "ab_design": {
+   "true_lift": 0.172,
+   "by_grade": {
+    "mean_lift": 0.2488,
+    "bias_rel": 0.4441,
+    "ci_coverage": 0.9167,
+    "sd_lift": 0.1526,
+    "sd_lift_cuped": 0.0703
+   },
+   "by_device": {
+    "mean_lift": 0.181,
+    "bias_rel": 0.0595,
+    "ci_coverage": 0.9792,
+    "sd_lift": 0.1651,
+    "sd_lift_cuped": 0.0879
+   }
+  },
+  "policies": {
+   "rules": {
+    "value": 1238998.3333,
+    "cash_26w": 704384.0,
+    "wind_down_cash": 528819.0,
+    "bulk_value": 5794.6667,
+    "stock_at_26w": 2415.3333,
+    "stock_at_26w_market_value": 566016.0,
+    "revenue_26w": 3110461.0,
+    "sold_26w": 12234.3333,
+    "bought_26w": 12358.3333,
+    "underwater_share": 0.0943,
+    "bought_in_4_weeks_before_launch": 166.0,
+    "sold_after_launch_bought_before": 124.6667,
+    "avg_stock_26w": 1846.8667,
+    "margin_per_device_26w": 57.5267,
+    "vs_rules_pct": 0.0,
+    "vs_rules_pct_interval": [
+     0.0,
+     0.0
+    ],
+    "value_per_seed": [
+     1395679.0,
+     1137293.0,
+     1184023.0
+    ]
+   },
+   "engine": {
+    "value": 1289508.6667,
+    "cash_26w": 720805.3333,
+    "wind_down_cash": 565634.3333,
+    "bulk_value": 3069.3333,
+    "stock_at_26w": 2197.6667,
+    "stock_at_26w_market_value": 605791.0,
+    "revenue_26w": 2275760.6667,
+    "sold_26w": 7689.3333,
+    "bought_26w": 7595.6667,
+    "underwater_share": 0.0153,
+    "bought_in_4_weeks_before_launch": 121.6667,
+    "sold_after_launch_bought_before": 177.6667,
+    "avg_stock_26w": 1928.5333,
+    "margin_per_device_26w": 93.73,
+    "vs_rules_pct": 4.1533,
+    "vs_rules_pct_interval": [
+     2.93,
+     5.37
+    ],
+    "value_per_seed": [
+     1438390.0,
+     1196070.0,
+     1234066.0
+    ]
+   },
+   "engine_without_price_forecast": {
+    "value": 1269908.0,
+    "cash_26w": 642506.0,
+    "wind_down_cash": 621964.0,
+    "bulk_value": 5438.0,
+    "stock_at_26w": 2476.0,
+    "stock_at_26w_market_value": 672125.3333,
+    "revenue_26w": 2293412.0,
+    "sold_26w": 7797.0,
+    "bought_26w": 7981.6667,
+    "underwater_share": 0.0156,
+    "bought_in_4_weeks_before_launch": 144.3333,
+    "sold_after_launch_bought_before": 217.0,
+    "avg_stock_26w": 2115.3,
+    "margin_per_device_26w": 82.31,
+    "vs_rules_pct": 2.5933,
+    "vs_rules_pct_interval": [
+     1.07,
+     4.12
+    ],
+    "value_per_seed": [
+     1410699.0,
+     1177376.0,
+     1221649.0
+    ]
+   },
+   "engine_with_naive_elasticity": {
+    "value": 1241861.6667,
+    "cash_26w": 687132.3333,
+    "wind_down_cash": 553663.3333,
+    "bulk_value": 1066.0,
+    "stock_at_26w": 2212.3333,
+    "stock_at_26w_market_value": 589079.3333,
+    "revenue_26w": 2053474.0,
+    "sold_26w": 6905.6667,
+    "bought_26w": 6826.6667,
+    "underwater_share": 0.0169,
+    "bought_in_4_weeks_before_launch": 112.6667,
+    "sold_after_launch_bought_before": 181.6667,
+    "avg_stock_26w": 2021.2333,
+    "margin_per_device_26w": 99.3633,
+    "vs_rules_pct": 0.2167,
+    "vs_rules_pct_interval": [
+     -0.37,
+     0.8
+    ],
+    "value_per_seed": [
+     1403222.0,
+     1142766.0,
+     1179597.0
+    ]
+   }
+  },
+  "guardrails": {
+   "prices_checked": 33672,
+   "price_outside": 0,
+   "offers_checked": 3875,
+   "offer_outside": 0
+  },
+  "measured_eur_26w": {
+   "devices.engine_vs_rules": 50510.0,
+   "devices.engine_vs_no_forecast": 19601.0,
+   "devices.engine_vs_naive_elasticity": 47647.0
+  }
+ },
+ "per_seed": [
+  {
+   "seed": 11,
+   "devices": 115,
+   "forecasting": {
+    "origins": 12,
+    "demand": {
+     "all": {
+      "rows": 28552,
+      "naive": {
+       "wape": 0.8074,
+       "bias": 0.0254,
+       "coverage_80": 0.8488,
+       "pinball_q90": 0.3508
+      },
+      "snaive": {
+       "wape": 1.0899,
+       "bias": 0.1607,
+       "coverage_80": 0.7012,
+       "pinball_q90": 0.5422
+      },
+      "ets": {
+       "wape": 0.7637,
+       "bias": 0.0411,
+       "coverage_80": 0.8866,
+       "pinball_q90": 0.3074
+      },
+      "tsb": {
+       "wape": 0.7596,
+       "bias": 0.0228,
+       "coverage_80": 0.8877,
+       "pinball_q90": 0.307
+      },
+      "lgbm": {
+       "wape": 0.6793,
+       "bias": -0.0003,
+       "coverage_80": 0.8644,
+       "pinball_q90": 0.2582
+      }
+     },
+     "normal": {
+      "rows": 27734,
+      "naive": {
+       "wape": 0.8133,
+       "bias": 0.0347,
+       "coverage_80": 0.8504,
+       "pinball_q90": 0.3475
+      },
+      "snaive": {
+       "wape": 1.1063,
+       "bias": 0.1743,
+       "coverage_80": 0.6995,
+       "pinball_q90": 0.5437
+      },
+      "ets": {
+       "wape": 0.7688,
+       "bias": 0.0521,
+       "coverage_80": 0.8885,
+       "pinball_q90": 0.3043
+      },
+      "tsb": {
+       "wape": 0.765,
+       "bias": 0.0346,
+       "coverage_80": 0.8897,
+       "pinball_q90": 0.3035
+      },
+      "lgbm": {
+       "wape": 0.682,
+       "bias": -0.0003,
+       "coverage_80": 0.8645,
+       "pinball_q90": 0.256
+      }
+     },
+     "launch": {
+      "rows": 818,
+      "naive": {
+       "wape": 0.6738,
+       "bias": -0.1848,
+       "coverage_80": 0.7946,
+       "pinball_q90": 0.4598
+      },
+      "snaive": {
+       "wape": 0.7164,
+       "bias": -0.149,
+       "coverage_80": 0.7604,
+       "pinball_q90": 0.4902
+      },
+      "ets": {
+       "wape": 0.6461,
+       "bias": -0.2094,
+       "coverage_80": 0.8227,
+       "pinball_q90": 0.4133
+      },
+      "tsb": {
+       "wape": 0.6373,
+       "bias": -0.2471,
+       "coverage_80": 0.8191,
+       "pinball_q90": 0.4236
+      },
+      "lgbm": {
+       "wape": 0.6172,
+       "bias": -0.0007,
+       "coverage_80": 0.8594,
+       "pinball_q90": 0.3334
+      }
+     }
+    },
+    "demand_champion_vs_snaive": {
+     "normal": {
+      "improvement": 0.3835,
+      "lo": 0.3505,
+      "hi": 0.413
+     },
+     "launch": {
+      "improvement": 0.1384,
+      "lo": 0.0401,
+      "hi": 0.2446
+     }
+    },
+    "demand_champion_vs_ets": {
+     "normal": {
+      "improvement": 0.1129,
+      "lo": 0.0982,
+      "hi": 0.1271
+     },
+     "launch": {
+      "improvement": 0.0447,
+      "lo": -0.014,
+      "hi": 0.0995
+     }
+    },
+    "price": {
+     "launch_inside": {
+      "rows": 102,
+      "flat": 0.1234,
+      "decay": 0.0951,
+      "lgbm": 0.0301,
+      "coverage_80": 0.5882
+     },
+     "no_launch": {
+      "rows": 8842,
+      "flat": 0.0258,
+      "decay": 0.0196,
+      "lgbm": 0.0188,
+      "coverage_80": 0.7727
+     }
+    }
+   },
+   "price_example": {
+    "device": "Nordis Galaxy S 8",
+    "origin": 157,
+    "launch_week": 161,
+    "weeks": [
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168
+    ],
+    "true": [
+     969.270728673224,
+     928.6150983078501,
+     926.769370468486,
+     971.041062027954,
+     950.641237273252,
+     959.8887665112943,
+     950.197124399077,
+     941.0250099643058,
+     948.0125715909646,
+     939.1146974278175,
+     937.3920487287799,
+     923.6013338774792,
+     905.8837743388435,
+     871.3453285768425,
+     820.2467531492352,
+     799.5198503986234,
+     795.3586960702363,
+     791.2293718961175,
+     781.1073227579587,
+     793.8475503390041
+    ],
+    "flat": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     941.0250099643058,
+     941.0250099643058,
+     941.0250099643058,
+     941.0250099643058,
+     941.0250099643058,
+     941.0250099643058,
+     941.0250099643058,
+     941.0250099643058,
+     941.0250099643058,
+     941.0250099643058,
+     941.0250099643058,
+     941.0250099643058
+    ],
+    "p50": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     930.738126566831,
+     926.065078214745,
+     918.4587394756965,
+     910.6233982639732,
+     886.1552469881487,
+     859.4403040612702,
+     844.2749428079356,
+     829.2171465297084,
+     812.9385839043034,
+     797.8843469849039,
+     790.26755694221,
+     791.8663874653143
+    ],
+    "q10": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     913.4707749771776,
+     902.1803602949898,
+     893.4229126145641,
+     881.9821558972764,
+     859.1555386205479,
+     844.2973260425184,
+     819.1319867464686,
+     795.9102129226533,
+     780.8114903554444,
+     765.6857548044549,
+     765.0648403334353,
+     767.8158777396751
+    ],
+    "q90": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     952.4338623996176,
+     951.8775920877086,
+     950.2065219084396,
+     950.2150735659976,
+     950.2124600763866,
+     950.001984829859,
+     948.0809414810863,
+     946.2569848804641,
+     942.5311100227772,
+     941.3101075541416,
+     938.3320299660191,
+     937.5207029642384
+    ]
+   },
+   "price_response": {
+    "truth": {
+     "smartphones": 5.0,
+     "tablets": 4.5,
+     "laptops": 4.0,
+     "consoles": 3.5,
+     "smartwatches": 4.5
+    },
+    "randomised": {
+     "raw": {
+      "consoles": 2.803,
+      "laptops": 1.777,
+      "smartphones": 4.869,
+      "smartwatches": 4.93,
+      "tablets": 4.934
+     },
+     "se": {
+      "consoles": 0.421,
+      "laptops": 0.454,
+      "smartphones": 0.227,
+      "smartwatches": 0.472,
+      "tablets": 0.539
+     },
+     "pooled": {
+      "consoles": 2.915,
+      "laptops": 2.001,
+      "smartphones": 4.852,
+      "smartwatches": 4.855,
+      "tablets": 4.838
+     },
+     "first_stage": {
+      "consoles": 0.943,
+      "laptops": 0.953,
+      "smartphones": 0.881,
+      "smartwatches": 0.872,
+      "tablets": 0.884
+     }
+    },
+    "naive": {
+     "raw": {
+      "consoles": 3.851,
+      "laptops": 2.917,
+      "smartphones": 3.564,
+      "smartwatches": 3.729,
+      "tablets": 3.516
+     },
+     "se": {
+      "consoles": 1.238,
+      "laptops": 0.714,
+      "smartphones": 0.459,
+      "smartwatches": 0.894,
+      "tablets": 0.809
+     }
+    },
+    "dml": {
+     "raw": {
+      "consoles": -0.538,
+      "laptops": -0.078,
+      "smartphones": 2.377,
+      "smartwatches": 1.512,
+      "tablets": 2.126
+     },
+     "se": {
+      "consoles": 1.694,
+      "laptops": 0.915,
+      "smartphones": 0.685,
+      "smartwatches": 1.322,
+      "tablets": 1.075
+     }
+    },
+    "mean_abs_rel_error": {
+     "randomised_pooled": 0.1701,
+     "randomised_raw": 0.1946,
+     "naive": 0.2097,
+     "dml": 0.7779
+    }
+   },
+   "ab_design": {
+    "true_lift": 0.1666,
+    "weeks": 6,
+    "cut": 0.95,
+    "designs": {
+     "by_grade": {
+      "mean_lift": 0.2152,
+      "bias": 0.0486,
+      "bias_rel": 0.2919,
+      "ci_coverage": 0.9375,
+      "sd_lift": 0.1555,
+      "sd_lift_cuped": 0.0567
+     },
+     "by_device": {
+      "mean_lift": 0.2574,
+      "bias": 0.0908,
+      "bias_rel": 0.545,
+      "ci_coverage": 0.9375,
+      "sd_lift": 0.2003,
+      "sd_lift_cuped": 0.1057
+     }
+    }
+   },
+   "policies": {
+    "runs": {
+     "rules": {
+      "value": 1395679.0,
+      "cash_26w": 773726.0,
+      "wind_down_cash": 615724.0,
+      "bulk_value": 6228.0,
+      "stock_at_26w": 2613,
+      "stock_at_26w_market_value": 663084.0,
+      "revenue_26w": 3414027.0,
+      "sold_26w": 12858,
+      "bought_26w": 12980,
+      "underwater_share": 0.0773,
+      "bought_in_4_weeks_before_launch": 170,
+      "sold_after_launch_bought_before": 124,
+      "avg_stock_26w": 1927.3,
+      "margin_per_device_26w": 60.17,
+      "vs_rules_pct": 0.0
+     },
+     "engine": {
+      "value": 1438390.0,
+      "cash_26w": 756343.0,
+      "wind_down_cash": 676404.0,
+      "bulk_value": 5643.0,
+      "stock_at_26w": 2579,
+      "stock_at_26w_market_value": 734624.0,
+      "revenue_26w": 2471059.0,
+      "sold_26w": 8065,
+      "bought_26w": 8153,
+      "underwater_share": 0.0141,
+      "bought_in_4_weeks_before_launch": 127,
+      "sold_after_launch_bought_before": 181,
+      "avg_stock_26w": 2188.8,
+      "margin_per_device_26w": 93.78,
+      "guardrails": {
+       "prices_checked": 11224,
+       "price_outside": 0,
+       "offers_checked": 1287,
+       "offer_outside": 0
+      },
+      "vs_rules_pct": 3.06
+     },
+     "engine_without_price_forecast": {
+      "value": 1410699.0,
+      "cash_26w": 702345.0,
+      "wind_down_cash": 700445.0,
+      "bulk_value": 7909.0,
+      "stock_at_26w": 2743,
+      "stock_at_26w_market_value": 765888.0,
+      "revenue_26w": 2470444.0,
+      "sold_26w": 8096,
+      "bought_26w": 8348,
+      "underwater_share": 0.0148,
+      "bought_in_4_weeks_before_launch": 148,
+      "sold_after_launch_bought_before": 223,
+      "avg_stock_26w": 2304.0,
+      "margin_per_device_26w": 86.75,
+      "vs_rules_pct": 1.08
+     },
+     "engine_with_naive_elasticity": {
+      "value": 1403222.0,
+      "cash_26w": 761148.0,
+      "wind_down_cash": 640940.0,
+      "bulk_value": 1134.0,
+      "stock_at_26w": 2468,
+      "stock_at_26w_market_value": 687036.0,
+      "revenue_26w": 2286470.0,
+      "sold_26w": 7328,
+      "bought_26w": 7305,
+      "underwater_share": 0.0156,
+      "bought_in_4_weeks_before_launch": 113,
+      "sold_after_launch_bought_before": 182,
+      "avg_stock_26w": 2157.5,
+      "margin_per_device_26w": 103.87,
+      "vs_rules_pct": 0.54
+     }
+    },
+    "acceptance": {
+     "intercept": {
+      "consoles": 0.2873246709697031,
+      "laptops": 0.4906364211096288,
+      "smartphones": 0.38525052441876356,
+      "smartwatches": 0.3878978782276761,
+      "tablets": 0.3820593755978692
+     },
+     "slope": 5.70383605449986,
+     "quote_to_ref": {
+      "consoles": 0.6513531471004845,
+      "laptops": 0.5919327066937754,
+      "smartphones": 0.6326039544866433,
+      "smartwatches": 0.5938861307932213,
+      "tablets": 0.6119146215059713
+     },
+     "rows": 1173
+    }
+   }
+  },
+  {
+   "seed": 12,
+   "devices": 115,
+   "forecasting": {
+    "origins": 12,
+    "demand": {
+     "all": {
+      "rows": 28982,
+      "naive": {
+       "wape": 0.836,
+       "bias": 0.0175,
+       "coverage_80": 0.8563,
+       "pinball_q90": 0.3311
+      },
+      "snaive": {
+       "wape": 1.1213,
+       "bias": 0.1591,
+       "coverage_80": 0.7052,
+       "pinball_q90": 0.5186
+      },
+      "ets": {
+       "wape": 0.7948,
+       "bias": 0.0351,
+       "coverage_80": 0.8932,
+       "pinball_q90": 0.2867
+      },
+      "tsb": {
+       "wape": 0.7873,
+       "bias": 0.0121,
+       "coverage_80": 0.8965,
+       "pinball_q90": 0.2846
+      },
+      "lgbm": {
+       "wape": 0.7143,
+       "bias": 0.0021,
+       "coverage_80": 0.8696,
+       "pinball_q90": 0.2443
+      }
+     },
+     "normal": {
+      "rows": 28201,
+      "naive": {
+       "wape": 0.8378,
+       "bias": 0.0214,
+       "coverage_80": 0.8572,
+       "pinball_q90": 0.3301
+      },
+      "snaive": {
+       "wape": 1.1322,
+       "bias": 0.1675,
+       "coverage_80": 0.7025,
+       "pinball_q90": 0.5221
+      },
+      "ets": {
+       "wape": 0.7966,
+       "bias": 0.0398,
+       "coverage_80": 0.894,
+       "pinball_q90": 0.2859
+      },
+      "tsb": {
+       "wape": 0.7894,
+       "bias": 0.018,
+       "coverage_80": 0.8976,
+       "pinball_q90": 0.2834
+      },
+      "lgbm": {
+       "wape": 0.7138,
+       "bias": -0.0028,
+       "coverage_80": 0.8693,
+       "pinball_q90": 0.2434
+      }
+     },
+     "launch": {
+      "rows": 781,
+      "naive": {
+       "wape": 0.7824,
+       "bias": -0.099,
+       "coverage_80": 0.8233,
+       "pinball_q90": 0.3689
+      },
+      "snaive": {
+       "wape": 0.7888,
+       "bias": -0.0965,
+       "coverage_80": 0.8041,
+       "pinball_q90": 0.3928
+      },
+      "ets": {
+       "wape": 0.7414,
+       "bias": -0.1083,
+       "coverage_80": 0.8643,
+       "pinball_q90": 0.3165
+      },
+      "tsb": {
+       "wape": 0.7254,
+       "bias": -0.1694,
+       "coverage_80": 0.854,
+       "pinball_q90": 0.3273
+      },
+      "lgbm": {
+       "wape": 0.7279,
+       "bias": 0.1519,
+       "coverage_80": 0.8784,
+       "pinball_q90": 0.2788
+      }
+     }
+    },
+    "demand_champion_vs_snaive": {
+     "normal": {
+      "improvement": 0.3695,
+      "lo": 0.3399,
+      "hi": 0.3947
+     },
+     "launch": {
+      "improvement": 0.0772,
+      "lo": -0.006,
+      "hi": 0.1693
+     }
+    },
+    "demand_champion_vs_ets": {
+     "normal": {
+      "improvement": 0.1038,
+      "lo": 0.0905,
+      "hi": 0.1177
+     },
+     "launch": {
+      "improvement": 0.0183,
+      "lo": -0.0865,
+      "hi": 0.1266
+     }
+    },
+    "price": {
+     "launch_inside": {
+      "rows": 102,
+      "flat": 0.1179,
+      "decay": 0.0849,
+      "lgbm": 0.0338,
+      "coverage_80": 0.6667
+     },
+     "no_launch": {
+      "rows": 8842,
+      "flat": 0.0285,
+      "decay": 0.0187,
+      "lgbm": 0.0191,
+      "coverage_80": 0.7891
+     }
+    }
+   },
+   "price_example": {
+    "device": "Nordis Galaxy S 8",
+    "origin": 157,
+    "launch_week": 161,
+    "weeks": [
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168
+    ],
+    "true": [
+     813.2142273143066,
+     795.5361602517033,
+     793.9814416873282,
+     829.4767853227063,
+     821.8015308857904,
+     813.313441999919,
+     814.4252041265506,
+     808.560116226791,
+     807.8270965873537,
+     808.6363742778678,
+     807.1846680441911,
+     792.6338658833713,
+     787.3594221176992,
+     744.3816664689349,
+     700.9533660810506,
+     703.2274778259866,
+     705.4070291149467,
+     692.7296653412538,
+     688.6876092780789,
+     692.559153912881
+    ],
+    "flat": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     808.560116226791,
+     808.560116226791,
+     808.560116226791,
+     808.560116226791,
+     808.560116226791,
+     808.560116226791,
+     808.560116226791,
+     808.560116226791,
+     808.560116226791,
+     808.560116226791,
+     808.560116226791,
+     808.560116226791
+    ],
+    "p50": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     803.3700392071855,
+     802.1198063847577,
+     798.0623009242489,
+     792.0261091223772,
+     776.0984666399262,
+     760.1942530561183,
+     729.6573558040004,
+     711.8936242060862,
+     700.5997694410008,
+     687.0897085876616,
+     682.6376738281288,
+     687.181117737957
+    ],
+    "q10": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     790.907449406874,
+     784.2166183094755,
+     776.9638151386831,
+     768.2879066139093,
+     746.9531084781258,
+     729.4089100717637,
+     705.951024077014,
+     684.8524259596483,
+     675.1978110225118,
+     670.0903595838662,
+     670.197278730821,
+     670.6736022108893
+    ],
+    "q90": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     818.9760401716744,
+     818.9187446751839,
+     817.1233904282625,
+     816.4708488352813,
+     817.3112036291924,
+     812.860550203264,
+     804.1135062031518,
+     798.0988632189242,
+     794.792407864935,
+     791.1270040590063,
+     789.2932445234791,
+     789.07195562003
+    ]
+   },
+   "price_response": {
+    "truth": {
+     "smartphones": 5.0,
+     "tablets": 4.5,
+     "laptops": 4.0,
+     "consoles": 3.5,
+     "smartwatches": 4.5
+    },
+    "randomised": {
+     "raw": {
+      "consoles": 3.885,
+      "laptops": 2.602,
+      "smartphones": 5.099,
+      "smartwatches": 4.04,
+      "tablets": 4.974
+     },
+     "se": {
+      "consoles": 0.615,
+      "laptops": 0.616,
+      "smartphones": 0.211,
+      "smartwatches": 0.413,
+      "tablets": 0.457
+     },
+     "pooled": {
+      "consoles": 4.14,
+      "laptops": 3.278,
+      "smartphones": 5.076,
+      "smartwatches": 4.152,
+      "tablets": 4.909
+     },
+     "first_stage": {
+      "consoles": 0.902,
+      "laptops": 0.942,
+      "smartphones": 0.897,
+      "smartwatches": 0.877,
+      "tablets": 0.882
+     }
+    },
+    "naive": {
+     "raw": {
+      "consoles": 2.672,
+      "laptops": 4.07,
+      "smartphones": 2.615,
+      "smartwatches": 5.523,
+      "tablets": 3.074
+     },
+     "se": {
+      "consoles": 1.187,
+      "laptops": 0.725,
+      "smartphones": 0.441,
+      "smartwatches": 0.971,
+      "tablets": 0.877
+     }
+    },
+    "dml": {
+     "raw": {
+      "consoles": 1.708,
+      "laptops": 0.226,
+      "smartphones": 1.06,
+      "smartwatches": 2.054,
+      "tablets": -0.021
+     },
+     "se": {
+      "consoles": 2.029,
+      "laptops": 0.84,
+      "smartphones": 0.69,
+      "smartwatches": 1.386,
+      "tablets": 1.129
+     }
+    },
+    "mean_abs_rel_error": {
+     "randomised_pooled": 0.1093,
+     "randomised_raw": 0.1374,
+     "naive": 0.255,
+     "dml": 0.7583
+    }
+   },
+   "ab_design": {
+    "true_lift": 0.1727,
+    "weeks": 6,
+    "cut": 0.95,
+    "designs": {
+     "by_grade": {
+      "mean_lift": 0.2625,
+      "bias": 0.0898,
+      "bias_rel": 0.5199,
+      "ci_coverage": 0.9375,
+      "sd_lift": 0.1293,
+      "sd_lift_cuped": 0.0959
+     },
+     "by_device": {
+      "mean_lift": 0.1316,
+      "bias": -0.0411,
+      "bias_rel": -0.2381,
+      "ci_coverage": 1.0,
+      "sd_lift": 0.1397,
+      "sd_lift_cuped": 0.0781
+     }
+    }
+   },
+   "policies": {
+    "runs": {
+     "rules": {
+      "value": 1137293.0,
+      "cash_26w": 663203.0,
+      "wind_down_cash": 468453.0,
+      "bulk_value": 5636.0,
+      "stock_at_26w": 2285,
+      "stock_at_26w_market_value": 501532.0,
+      "revenue_26w": 2913730.0,
+      "sold_26w": 11585,
+      "bought_26w": 11843,
+      "underwater_share": 0.1098,
+      "bought_in_4_weeks_before_launch": 186,
+      "sold_after_launch_bought_before": 92,
+      "avg_stock_26w": 1768.3,
+      "margin_per_device_26w": 57.25,
+      "vs_rules_pct": 0.0
+     },
+     "engine": {
+      "value": 1196070.0,
+      "cash_26w": 684238.0,
+      "wind_down_cash": 510287.0,
+      "bulk_value": 1545.0,
+      "stock_at_26w": 2053,
+      "stock_at_26w_market_value": 544856.0,
+      "revenue_26w": 2183531.0,
+      "sold_26w": 7422,
+      "bought_26w": 7448,
+      "underwater_share": 0.0165,
+      "bought_in_4_weeks_before_launch": 134,
+      "sold_after_launch_bought_before": 158,
+      "avg_stock_26w": 1780.7,
+      "margin_per_device_26w": 92.19,
+      "guardrails": {
+       "prices_checked": 11224,
+       "price_outside": 0,
+       "offers_checked": 1292,
+       "offer_outside": 0
+      },
+      "vs_rules_pct": 5.17
+     },
+     "engine_without_price_forecast": {
+      "value": 1177376.0,
+      "cash_26w": 595784.0,
+      "wind_down_cash": 579159.0,
+      "bulk_value": 2433.0,
+      "stock_at_26w": 2369,
+      "stock_at_26w_market_value": 623176.0,
+      "revenue_26w": 2214942.0,
+      "sold_26w": 7580,
+      "bought_26w": 7922,
+      "underwater_share": 0.017,
+      "bought_in_4_weeks_before_launch": 158,
+      "sold_after_launch_bought_before": 193,
+      "avg_stock_26w": 2002.4,
+      "margin_per_device_26w": 78.6,
+      "vs_rules_pct": 3.52
+     },
+     "engine_with_naive_elasticity": {
+      "value": 1142766.0,
+      "cash_26w": 641386.0,
+      "wind_down_cash": 500785.0,
+      "bulk_value": 595.0,
+      "stock_at_26w": 2041,
+      "stock_at_26w_market_value": 532576.0,
+      "revenue_26w": 1949316.0,
+      "sold_26w": 6623,
+      "bought_26w": 6637,
+      "underwater_share": 0.0185,
+      "bought_in_4_weeks_before_launch": 134,
+      "sold_after_launch_bought_before": 153,
+      "avg_stock_26w": 1894.3,
+      "margin_per_device_26w": 96.84,
+      "vs_rules_pct": 0.48
+     }
+    },
+    "acceptance": {
+     "intercept": {
+      "consoles": 0.3967186745380213,
+      "laptops": 0.3056731052104081,
+      "smartphones": 0.417194665582625,
+      "smartwatches": 0.39802814405453557,
+      "tablets": 0.4227832797585838
+     },
+     "slope": 6.115550399591624,
+     "quote_to_ref": {
+      "consoles": 0.6510667041056225,
+      "laptops": 0.5924116840378635,
+      "smartphones": 0.633138289244849,
+      "smartwatches": 0.5926450387347246,
+      "tablets": 0.6123399672715022
+     },
+     "rows": 1355
+    }
+   }
+  },
+  {
+   "seed": 13,
+   "devices": 115,
+   "forecasting": {
+    "origins": 12,
+    "demand": {
+     "all": {
+      "rows": 28197,
+      "naive": {
+       "wape": 0.8078,
+       "bias": 0.0165,
+       "coverage_80": 0.853,
+       "pinball_q90": 0.3441
+      },
+      "snaive": {
+       "wape": 1.0803,
+       "bias": 0.151,
+       "coverage_80": 0.71,
+       "pinball_q90": 0.527
+      },
+      "ets": {
+       "wape": 0.7735,
+       "bias": 0.0345,
+       "coverage_80": 0.8883,
+       "pinball_q90": 0.3054
+      },
+      "tsb": {
+       "wape": 0.7651,
+       "bias": 0.0143,
+       "coverage_80": 0.8909,
+       "pinball_q90": 0.3022
+      },
+      "lgbm": {
+       "wape": 0.6974,
+       "bias": 0.0303,
+       "coverage_80": 0.868,
+       "pinball_q90": 0.2593
+      }
+     },
+     "normal": {
+      "rows": 27366,
+      "naive": {
+       "wape": 0.8096,
+       "bias": 0.0237,
+       "coverage_80": 0.8548,
+       "pinball_q90": 0.3389
+      },
+      "snaive": {
+       "wape": 1.0928,
+       "bias": 0.1637,
+       "coverage_80": 0.7084,
+       "pinball_q90": 0.5262
+      },
+      "ets": {
+       "wape": 0.7752,
+       "bias": 0.0431,
+       "coverage_80": 0.89,
+       "pinball_q90": 0.3008
+      },
+      "tsb": {
+       "wape": 0.767,
+       "bias": 0.0251,
+       "coverage_80": 0.8929,
+       "pinball_q90": 0.2973
+      },
+      "lgbm": {
+       "wape": 0.6994,
+       "bias": 0.0335,
+       "coverage_80": 0.8684,
+       "pinball_q90": 0.2571
+      }
+     },
+     "launch": {
+      "rows": 831,
+      "naive": {
+       "wape": 0.7658,
+       "bias": -0.1532,
+       "coverage_80": 0.793,
+       "pinball_q90": 0.5156
+      },
+      "snaive": {
+       "wape": 0.7833,
+       "bias": -0.1498,
+       "coverage_80": 0.7629,
+       "pinball_q90": 0.5534
+      },
+      "ets": {
+       "wape": 0.7326,
+       "bias": -0.1666,
+       "coverage_80": 0.8327,
+       "pinball_q90": 0.4554
+      },
+      "tsb": {
+       "wape": 0.7196,
+       "bias": -0.241,
+       "coverage_80": 0.8231,
+       "pinball_q90": 0.4635
+      },
+      "lgbm": {
+       "wape": 0.6496,
+       "bias": -0.0458,
+       "coverage_80": 0.852,
+       "pinball_q90": 0.3309
+      }
+     }
+    },
+    "demand_champion_vs_snaive": {
+     "normal": {
+      "improvement": 0.36,
+      "lo": 0.3338,
+      "hi": 0.3816
+     },
+     "launch": {
+      "improvement": 0.1706,
+      "lo": 0.1017,
+      "hi": 0.2194
+     }
+    },
+    "demand_champion_vs_ets": {
+     "normal": {
+      "improvement": 0.0978,
+      "lo": 0.0822,
+      "hi": 0.1128
+     },
+     "launch": {
+      "improvement": 0.1133,
+      "lo": 0.0589,
+      "hi": 0.153
+     }
+    },
+    "price": {
+     "launch_inside": {
+      "rows": 102,
+      "flat": 0.1149,
+      "decay": 0.0812,
+      "lgbm": 0.023,
+      "coverage_80": 0.8333
+     },
+     "no_launch": {
+      "rows": 8842,
+      "flat": 0.0266,
+      "decay": 0.0193,
+      "lgbm": 0.0191,
+      "coverage_80": 0.7594
+     }
+    }
+   },
+   "price_example": {
+    "device": "Nordis Galaxy S 8",
+    "origin": 157,
+    "launch_week": 161,
+    "weeks": [
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168
+    ],
+    "true": [
+     784.0664726951609,
+     758.6271800699843,
+     761.1642208200029,
+     782.5503171308936,
+     772.4482367856782,
+     764.6125069145925,
+     765.6520077025577,
+     755.098426520052,
+     760.0254398661901,
+     764.2208317646417,
+     758.7118242811376,
+     738.392161648801,
+     720.2977526304843,
+     694.8277922499128,
+     672.0349658314335,
+     683.5680295265507,
+     691.1376860125657,
+     684.1328922308528,
+     669.051070731142,
+     667.5320209632865
+    ],
+    "flat": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     755.098426520052,
+     755.098426520052,
+     755.098426520052,
+     755.098426520052,
+     755.098426520052,
+     755.098426520052,
+     755.098426520052,
+     755.098426520052,
+     755.098426520052,
+     755.098426520052,
+     755.098426520052,
+     755.098426520052
+    ],
+    "p50": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     749.721968801155,
+     746.944524247741,
+     732.4367498724654,
+     726.270296356687,
+     708.1878566887257,
+     682.7378823295578,
+     665.8371862892316,
+     644.8603200907696,
+     633.1630661475782,
+     608.8070214678526,
+     611.8645291804178,
+     615.1047263189457
+    ],
+    "q10": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     721.6835364042239,
+     714.2166767989353,
+     704.575227476615,
+     699.7150985918614,
+     688.3184144527054,
+     671.2993300585424,
+     649.7261774572074,
+     626.3775398200257,
+     605.9429905577482,
+     598.613019901356,
+     598.1583198083347,
+     609.4466401981182
+    ],
+    "q90": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     768.0476214264293,
+     765.9742658271582,
+     761.4018592947621,
+     758.7404073629591,
+     756.9904414345151,
+     753.2385042876939,
+     751.458571834816,
+     748.9791193023127,
+     746.7397492170618,
+     744.2874168089481,
+     742.0789099175861,
+     740.8396560410398
+    ]
+   },
+   "price_response": {
+    "truth": {
+     "smartphones": 5.0,
+     "tablets": 4.5,
+     "laptops": 4.0,
+     "consoles": 3.5,
+     "smartwatches": 4.5
+    },
+    "randomised": {
+     "raw": {
+      "consoles": 4.238,
+      "laptops": 2.991,
+      "smartphones": 5.252,
+      "smartwatches": 4.497,
+      "tablets": 4.353
+     },
+     "se": {
+      "consoles": 0.463,
+      "laptops": 0.315,
+      "smartphones": 0.181,
+      "smartwatches": 0.419,
+      "tablets": 0.31
+     },
+     "pooled": {
+      "consoles": 4.335,
+      "laptops": 3.237,
+      "smartphones": 5.214,
+      "smartwatches": 4.518,
+      "tablets": 4.387
+     },
+     "first_stage": {
+      "consoles": 0.875,
+      "laptops": 0.979,
+      "smartphones": 0.892,
+      "smartwatches": 0.939,
+      "tablets": 0.923
+     }
+    },
+    "naive": {
+     "raw": {
+      "consoles": 5.89,
+      "laptops": 3.37,
+      "smartphones": 2.337,
+      "smartwatches": 3.676,
+      "tablets": 2.596
+     },
+     "se": {
+      "consoles": 1.169,
+      "laptops": 0.674,
+      "smartphones": 0.456,
+      "smartwatches": 0.897,
+      "tablets": 0.815
+     }
+    },
+    "dml": {
+     "raw": {
+      "consoles": 1.5,
+      "laptops": -1.249,
+      "smartphones": 1.788,
+      "smartwatches": -0.888,
+      "tablets": 1.211
+     },
+     "se": {
+      "consoles": 1.578,
+      "laptops": 0.768,
+      "smartphones": 0.67,
+      "smartwatches": 1.249,
+      "tablets": 1.038
+     }
+    },
+    "mean_abs_rel_error": {
+     "randomised_pooled": 0.1002,
+     "randomised_raw": 0.1093,
+     "naive": 0.3959,
+     "dml": 0.8908
+    }
+   },
+   "ab_design": {
+    "true_lift": 0.1768,
+    "weeks": 6,
+    "cut": 0.95,
+    "designs": {
+     "by_grade": {
+      "mean_lift": 0.2687,
+      "bias": 0.092,
+      "bias_rel": 0.5205,
+      "ci_coverage": 0.875,
+      "sd_lift": 0.1731,
+      "sd_lift_cuped": 0.0583
+     },
+     "by_device": {
+      "mean_lift": 0.154,
+      "bias": -0.0227,
+      "bias_rel": -0.1285,
+      "ci_coverage": 1.0,
+      "sd_lift": 0.1552,
+      "sd_lift_cuped": 0.0798
+     }
+    }
+   },
+   "policies": {
+    "runs": {
+     "rules": {
+      "value": 1184023.0,
+      "cash_26w": 676223.0,
+      "wind_down_cash": 502280.0,
+      "bulk_value": 5520.0,
+      "stock_at_26w": 2348,
+      "stock_at_26w_market_value": 533432.0,
+      "revenue_26w": 3003626.0,
+      "sold_26w": 12260,
+      "bought_26w": 12252,
+      "underwater_share": 0.0958,
+      "bought_in_4_weeks_before_launch": 142,
+      "sold_after_launch_bought_before": 158,
+      "avg_stock_26w": 1845.0,
+      "margin_per_device_26w": 55.16,
+      "vs_rules_pct": 0.0
+     },
+     "engine": {
+      "value": 1234066.0,
+      "cash_26w": 721835.0,
+      "wind_down_cash": 510212.0,
+      "bulk_value": 2020.0,
+      "stock_at_26w": 1961,
+      "stock_at_26w_market_value": 537893.0,
+      "revenue_26w": 2172692.0,
+      "sold_26w": 7581,
+      "bought_26w": 7186,
+      "underwater_share": 0.0154,
+      "bought_in_4_weeks_before_launch": 104,
+      "sold_after_launch_bought_before": 194,
+      "avg_stock_26w": 1816.1,
+      "margin_per_device_26w": 95.22,
+      "guardrails": {
+       "prices_checked": 11224,
+       "price_outside": 0,
+       "offers_checked": 1296,
+       "offer_outside": 0
+      },
+      "vs_rules_pct": 4.23
+     },
+     "engine_without_price_forecast": {
+      "value": 1221649.0,
+      "cash_26w": 629389.0,
+      "wind_down_cash": 586288.0,
+      "bulk_value": 5972.0,
+      "stock_at_26w": 2316,
+      "stock_at_26w_market_value": 627312.0,
+      "revenue_26w": 2194850.0,
+      "sold_26w": 7715,
+      "bought_26w": 7675,
+      "underwater_share": 0.015,
+      "bought_in_4_weeks_before_launch": 127,
+      "sold_after_launch_bought_before": 235,
+      "avg_stock_26w": 2039.5,
+      "margin_per_device_26w": 81.58,
+      "vs_rules_pct": 3.18
+     },
+     "engine_with_naive_elasticity": {
+      "value": 1179597.0,
+      "cash_26w": 658863.0,
+      "wind_down_cash": 519265.0,
+      "bulk_value": 1469.0,
+      "stock_at_26w": 2128,
+      "stock_at_26w_market_value": 547626.0,
+      "revenue_26w": 1924636.0,
+      "sold_26w": 6766,
+      "bought_26w": 6538,
+      "underwater_share": 0.0166,
+      "bought_in_4_weeks_before_launch": 91,
+      "sold_after_launch_bought_before": 210,
+      "avg_stock_26w": 2011.9,
+      "margin_per_device_26w": 97.38,
+      "vs_rules_pct": -0.37
+     }
+    },
+    "acceptance": {
+     "intercept": {
+      "consoles": 0.41880153269710807,
+      "laptops": 0.47247322326609964,
+      "smartphones": 0.3890447458578717,
+      "smartwatches": 0.4294746297830066,
+      "tablets": 0.33582924447950874
+     },
+     "slope": 5.910210280180301,
+     "quote_to_ref": {
+      "consoles": 0.6519353013080992,
+      "laptops": 0.5927595803718765,
+      "smartphones": 0.6327645716227019,
+      "smartwatches": 0.5934847778854371,
+      "tablets": 0.6120379702470823
+     },
+     "rows": 1309
+    }
+   }
+  }
+ ],
+ "generated": "2026-11-27T13:16:51Z"
+}

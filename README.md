@@ -1,15 +1,62 @@
 # recommerce-pricing-engine
 
-**Pricing and AI for a second-hand books and media business: what to offer sellers for each
-scanned item (or not to buy it), what to charge for every copy on the shelf and when to liquidate
-it, with the warehouse, experiments and long-term seller behaviour in the same decisions. Built as a
-production service with models, an experimentation framework, a steering report for business-unit
-management and a release gate.**
+**Pricing and AI for a recommerce business that buys used electronics and media from consumers and
+sells them refurbished: what to offer a seller for each device or title (or not to buy it), what to
+charge for every grade on the shelf, and how to know whether a model is right before it goes live.
+Forecasting with rigorous backtests, price response from randomised tests, A/B tests that survive
+interference, a quarter plan the team can defend, and a release gate. Built as a production service.**
 
-The business buys used books, CDs, DVDs, Blu-rays and games from consumers through an app (the
-seller scans barcodes, sees an offer per item and sends a parcel if the basket reaches 10 EUR), grades
-what arrives, stores it, and sells it online. Pricing decides both sides. The market, the titles and
-the sellers are simulated; the pricing, the models and the engineering are the real thing.
+Both sides of the business are simulated, each with a hidden truth the models never see, so every
+claim below is checked against what really happened. The pricing, the models, the tests and the
+engineering are the real thing.
+
+## Electronics: buying devices before their price drops
+
+A used phone loses value every week and 8-12% in the three weeks after its successor launches,
+which is exactly when most owners trade theirs in. Today's rule pays a fixed share of the current
+sell price, so it pays the most just before the drop. The device engine forecasts where the resale
+price will be when a bought device is sold, and prices and buys on that
+([ADR 0006](docs/adr/0006-device-offers-tied-to-resale.md)).
+
+![Device evaluation dashboard](docs/devices-dashboard.png)
+
+<!-- devices:start -->
+Dev worlds 11, 12, 13: 182 weeks of exported history under today's rules, then 26 weeks forward from the same market state for every policy (same buyers, sellers and prices), then a common 12-week wind-down. Scored against the simulator's truth.
+
+| | | |
+|---|---|---|
+| **+4.2%**<br>value vs today's rules<br><sub>interval over worlds +2.9% to +5.4%</sub> | **9.4% → 1.5%**<br>devices sold below what they cost<br><sub>sold for less, net of fees, than they cost</sub> | **0.76 → 0.66**<br>demand error (WAPE) in launch weeks<br><sub>seasonal naive → LightGBM</sub> |
+| **0.119 → 0.029**<br>resale-price error when a successor launches<br><sub>mean abs. log error, flat → LightGBM</sub> | **28.7% → 12.7%**<br>error in price response<br><sub>naive regression → randomised tests</sub> | **+44% vs +6%**<br>A/B bias: test by grade vs by device<br><sub>grades of a device share buyers</sub> |
+
+| policy, 26 weeks + wind-down | value vs rules | bought | sold | sold below cost | bought in the 4 weeks before a launch |
+|---|--:|--:|--:|--:|--:|
+| Today's rules | +0.0% | 12,358 | 12,234 | 9.4% | 166 |
+| Engine | +4.2% | 7,596 | 7,689 | 1.5% | 122 |
+| Engine without price forecast | +2.6% | 7,982 | 7,797 | 1.6% | 144 |
+| Engine with naive elasticity | +0.2% | 6,827 | 6,906 | 1.7% | 113 |
+
+**Held-out worlds 21, 22, 23, 24, 25, run once** ([lock](reports/devices/heldout.lock)): value vs rules +5.4% (interval +4.9% to +5.9%), sold below cost 9.4% → 1.6%, launch-week demand error 0.72 → 0.61, price-response error 11.0% (naive 28.9%), A/B bias by grade +43% vs by device -2%.
+<!-- devices:end -->
+
+**What is in it** (`rpe devices dev`, [full evaluation](reports/devices/EVALUATION.md), [dashboard](reports/devices/dashboard.html)):
+
+| Part | Where | What it does |
+|---|---|---|
+| Market | [sim/devices.py](src/rpe/sim/devices.py) | 17 product lines, about 110 devices, four grades (Wie neu, Sehr gut, Gut, Stark genutzt); value decay, successor launches with a price drop and a trade-in wave, Black Friday and Christmas, buyers who switch between grades, unobserved demand shocks; today's rules plus a randomised test programme generate 182 weeks of history. |
+| Demand forecast | [devices/forecast.py](src/rpe/devices/forecast.py) | Last-month mean, seasonal naive, damped-trend ETS, TSB for intermittent series, and a global LightGBM (Poisson + P10/P90) with lifecycle and launch features; rolling-origin backtest over the last year, sold-out weeks not scored, launch weeks scored separately, paired bootstrap by device. A test overwrites the future and checks no feature changes. |
+| Resale price forecast | [devices/forecast.py](src/rpe/devices/forecast.py) | Flat, category decay, and LightGBM on the log price ratio with the announced successor launch (P50, P10, P90). |
+| Price response | [devices/elasticity.py](src/rpe/devices/elasticity.py) | From test cells only: censored Poisson per device and grade (a sold-out week means demand was at least the stock), divided by the first stage because today's cover rule partly undoes each test (IV), pooled across categories by empirical Bayes. Compared with naive regression and double ML ([ADR 0007](docs/adr/0007-price-tests-by-device.md)). |
+| A/B design | [evaluation/devices.py](src/rpe/evaluation/devices.py) | The same price cut tested by grade and by device, against the true effect of cutting every price; CUPED with the pre-period. |
+| Engine | [devices/policy.py](src/rpe/devices/policy.py) | Every week, per device, a 12-week plan: sell multiplier and offer multiplier together, stock carried along the forecast price path, E[min(demand, stock)] for sales; buys only while the pessimistic resale covers the offer; guardrails in [config/devices_pricing.yaml](config/devices_pricing.yaml), checked independently in every run. |
+| Quarter plan | [devices/plan.py](src/rpe/devices/plan.py), [config/team.yaml](config/team.yaml) | Which backlog items the team takes on, given capacity, dependencies, measured values and confidence; what did not fit and why; what one more data scientist would add: [QUARTER_PLAN.md](reports/devices/QUARTER_PLAN.md). |
+| Brief for Commercial | [devices/brief.py](src/rpe/devices/brief.py) | The week's offer and price moves with their reasons and the pessimistic case, from the engine's decision log; Claude may rewrite it only if every number survives a grounding check: [BRIEF.md](reports/devices/BRIEF.md). |
+| Gate | [config/devices_release.yaml](config/devices_release.yaml) | Blocking checks on the dev worlds; held-out worlds run once and locked (`rpe devices check`). |
+
+## Books and media
+
+The media side buys used books, CDs, DVDs, Blu-rays and games through an app (the seller scans
+barcodes, sees an offer per item and sends a parcel if the basket reaches 10 EUR), grades what
+arrives, stores it and sells it online.
 
 | Decision | Today's rules | This engine |
 |---|---|---|
@@ -19,7 +66,7 @@ the sellers are simulated; the pricing, the models and the engineering are the r
 | Warehouse | stop buying at 97% full | a shelf price per slot-day that rises with projected fill, felt by both sides |
 | Positioning by brand, category, attribute | none | steering rules in [config/pricing.yaml](config/pricing.yaml), applied before optimisation, every decision says which bound it |
 
-## Results
+### Results
 
 From `rpe eval` ([reports/EVALUATION.md](reports/EVALUATION.md)); CI reruns everything on each push
 and `rpe gate` blocks a release when a blocking check fails. Policies are scored on a simulated
@@ -147,7 +194,10 @@ simulated market (hidden truth) ──► raw exports ──► contracts ──
 
 ```bash
 pip install -e ".[dev]"     # Python 3.11+
-rpe run --workers 4         # history, contracts, warehouse, models, API benchmark, evaluation, steering, gate (~25 min)
+rpe run --workers 4         # media: history, contracts, warehouse, models, API benchmark, evaluation, steering, gate (~25 min)
+rpe devices dev             # electronics: three dev worlds (~10 min on 2 cores)
+rpe devices report          # EVALUATION.md, dashboard, quarter plan, Commercial brief, this README's block
+rpe devices check           # electronics gate on the dev worlds + the held-out result against its lock
 pytest -q                   # unit and pipeline tests
 RPE_API_KEYS='{"dev-key": "pricing"}' rpe serve
 curl -s -H 'X-API-Key: dev-key' -H 'content-type: application/json' \
@@ -162,10 +212,12 @@ warehouse from `/data` ([docs/RUNBOOK.md](docs/RUNBOOK.md)).
 
 ```
 config/            world (simulator only), costs, pricing (engine and steering rules), baseline rules,
-                   experiments, steering alerts, release gate, data contracts
+                   experiments, steering alerts, release gate, data contracts;
+                   devices_world (simulator only), devices_pricing, devices_release, team
 scenarios/         dev and held-out stress scenarios (FIRST_RUN.md records the first held-out run)
 src/rpe/
-  sim/             the market: world, simulator, history export
+  sim/             the markets: media world, simulator, history export; devices.py (electronics)
+  devices/         electronics: view, rules and test cells, forecasts, price response, engine, plan, brief
   contracts.py     contracts and quarantine;  warehouse.py + sql/  DuckDB marts
   market.py        the observed market view;  catalog.py  title features
   models/          market price, demand, acceptance, grading, seller value, history replay
@@ -174,11 +226,17 @@ src/rpe/
   experiments/     assignment, analysis, sequential tests, surrogate index
   steering/        weekly steering report
   service.py, api.py, metrics.py   the pricing service
-  evaluation/      backtests, model accuracy, experiment validity, scenarios, report, gate
+  evaluation/      backtests, model accuracy, experiment validity, scenarios, report, gate;
+                   devices.py and devices_report.py for electronics
 docs/              architecture, decisions, roadmap, runbook, scenarios
 ```
 
 ## Limits
+
+- **Electronics:** one shop, one channel; competitor prices and quotes are observed with noise but
+  competitors do not react to us; the launch calendar is known three weeks ahead. The engine buys
+  and sells fewer devices than the rules at a higher margin: the right volume is a business choice.
+  Values are simulated EUR for a world of about 110 devices, not a forecast of anyone's P&L.
 
 - **A simulated market.** The results hold for this world, whose parameters were fixed in the first
   commit, before the engine existed. Real demand, competitors and sellers will differ; the first

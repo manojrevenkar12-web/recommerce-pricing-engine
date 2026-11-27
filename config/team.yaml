@@ -1,0 +1,57 @@
+# The data science team's next quarter: capacity, what is already committed, and the backlog.
+# Efforts are the team's estimates (data-scientist weeks). Values come from the evaluation where a
+# `measured` source is given (simulated EUR, scaled to a quarter); otherwise they are estimates and
+# are marked as such in the plan. `rpe devices plan` picks the set worth the most that fits.
+quarter: Q1 2027
+weeks: 12
+team:
+  senior_data_scientists: 4
+  focus: 0.65            # share of a week on roadmap work (the rest: support, reviews, meetings)
+  lead_hands_on: 0.25    # the team lead's own coding share
+run_the_business: 0.15   # reserved for retraining, monitoring, incidents and Commercial requests
+confidence_default: 0.7  # chance an item delivers its value, where no better number is known
+
+backlog:
+  # values are EUR per quarter on the scale of the simulated device business; ablation results that
+  # are parts of the engine's gain are notes, not separate values (they do not add up)
+  - id: price-path
+    title: Resale price forecast with the launch calendar (LightGBM, P10/P90)
+    effort: 5
+    measured: enabler
+    note: without it the engine's gain falls by the price-forecast ablation (EVALUATION.md)
+  - id: elasticity-iv
+    title: Price response from the test programme (censored Poisson, IV for the cover rule)
+    effort: 4
+    measured: enabler
+    note: with the naive estimate instead, the engine is no better than today's rules
+  - id: engine-core
+    title: Device pricing engine (launch-aware offers and prices), shadow mode, then category by category
+    effort: 10
+    depends_on: [price-path, elasticity-iv]
+    measured: devices.engine_vs_rules
+    confidence: 0.6
+  - id: test-by-device
+    title: Move price A/B tests from grade level to device level (interference)
+    effort: 2
+    value_estimate: 5000
+    note: a test by grade overstates a price cut's effect (A/B design result); this avoids acting on it
+  - id: demand-forecast
+    title: Global demand forecast replacing seasonal naive in replenishment reports
+    effort: 4
+    value_estimate: 6000
+  - id: commercial-brief
+    title: Weekly pricing brief for Commercial (grounded, generated from decision logs)
+    effort: 2
+    value_estimate: 3000
+    confidence: 0.9
+  - id: dbt-features
+    title: Feature tables in dbt/Snowflake shared by the pricing models
+    effort: 5
+    value_estimate: 4000
+    confidence: 0.9
+    note: cuts the time to ship every later model
+  - id: grade-pricing
+    title: Grade-level price spreads instead of one multiplier per device
+    effort: 5
+    value_estimate: 6000
+    confidence: 0.5

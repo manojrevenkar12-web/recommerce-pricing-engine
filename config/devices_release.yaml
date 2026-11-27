@@ -1,0 +1,23 @@
+# Release gate for the electronics side, on the dev seeds (`rpe devices gate`). A blocking check that
+# fails stops a release; tracked results are reported, never tuned to. Held-out seeds are run once
+# and checked against their lock (`rpe devices check`), not against these thresholds.
+blocking:
+  # lower bounds pooled over the dev worlds: one world has only ~600 scored launch-week rows
+  demand_launch_gain_vs_seasonal_naive_lo: {min: 0.0,  why: "in launch weeks the champion beats seasonal naive (pooled lower bound)"}
+  demand_normal_gain_vs_ets_lo:            {min: 0.0,  why: "in normal weeks the champion beats damped-trend smoothing (pooled lower bound)"}
+  demand_interval_coverage:                {min: 0.70, max: 0.92, why: "P10-P90 holds about 80% of outcomes in normal weeks"}
+  price_launch_error_vs_flat:              {max: 0.5,  why: "resale-price error around launches at most half of a flat price"}
+  elasticity_error:                        {max: 0.20, why: "randomised price response within 20% of the truth on average"}
+  ab_by_device_coverage:                   {min: 0.75, why: "device-level price tests: the interval contains the true effect"}
+  engine_value_vs_rules_pct_lo:            {min: 0.0,  why: "engine value vs today's rules, lower end over seeds"}
+  engine_underwater_vs_rules:              {max: 1.0,  why: "the engine sells no larger share of devices below what they cost"}
+  guardrail_violations:                    {max: 0,    why: "every engine price and offer inside its guardrails"}
+tracked:
+  - demand_launch_gain_vs_ets_lo
+  - price_forecast_coverage_launch
+  - elasticity_error_naive
+  - elasticity_error_dml
+  - ab_by_grade_bias_rel
+  - ab_by_device_bias_rel
+  - value_of_price_forecast_pct
+  - value_of_randomised_elasticity_pct
